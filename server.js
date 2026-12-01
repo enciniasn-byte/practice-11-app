@@ -4,9 +4,12 @@ const app = express();
 // Middleware to parse incoming JSON data from request bodies
 app.use(express.json());
 
+// Read the GREETING environment variable, or fall back to a default message locally
+const greeting = process.env.GREETING || 'Hello from your deployed app!';
+
 // GET endpoint
 app.get('/api/message', (req, res) => {
-  res.json({ message: 'Hello from your first Express API!' });
+  res.json({ message: greeting });
 });
 
 // POST endpoint to handle form data
